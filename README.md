@@ -1,90 +1,79 @@
-# Servo Library for ESP32
+# ESP32-CAM IoT Surveillance Car — Modified Version
 
-This library attempts to faithfully replicate the semantics of the
-Arduino Servo library (see http://www.arduino.cc/en/Reference/Servo)
-for the ESP32, with two (optional) additions. The two new functions
-expose the ability of the ESP32 PWM timers to vary timer width.
-# Documentation by Doxygen
+This repository contains a modified project version based on the open-source
+`CameraCarWithPanTiltControl` project by Ujwal Nandwar.
 
-[ESP32Servo Doxygen](https://madhephaestus.github.io/ESP32Servo/annotated.html)
+## Features in this modified version
 
-## License
+- ESP32-CAM live JPEG streaming to a browser over WebSocket
+- Wi-Fi access-point mode and browser dashboard
+- Forward, backward, left, right and stop controls
+- Motor speed and onboard light brightness sliders
+- Pan and tilt servo positioning
+- Responsive pointer controls for touchscreens and mouse
+- Repeated drive commands while a direction button is held
+- Stop command on pointer release and browser focus loss
+- Firmware timeout that stops motion if drive updates stop arriving
+- WebSocket connection checks and camera object-URL cleanup
+- PWM helper functions for Arduino-ESP32 core 2.x and 3.x
+- Serial startup diagnostics
 
-Copyright (c) 2017 John K. Bennett.  All right reserved.
+## Source and attribution
 
-This library is free software; you can redistribute it and/or
-modify it under the terms of the GNU Lesser General Public
-License as published by the Free Software Foundation; either
-version 2.1 of the License, or (at your option) any later version.
+Based on:
 
-This library is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
-Lesser General Public License for more details.
+- Project: CameraCarWithPanTiltControl
+- Original author: Ujwal Nandwar
+- Original repository: https://github.com/un0038998/CameraCarWithPanTiltControl
+- License: MIT
 
-You should have received a copy of the GNU Lesser General Public
-License along with this library; if not, write to the Free Software
-Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
+This version has been modified for this project. The original copyright and
+MIT license notice must be retained. The modifications are documented in the
+source header. Do not represent the upstream code as wholly original work.
 
-## Library Description:
-```
-    Servo - Class for manipulating servo motors connected to ESP32 pins.
-    
-    int attach(pin )  - Attaches the given GPIO pin to the next free channel
-        (channels that have previously been detached are used first), 
-        returns channel number or 0 if failure. All pin numbers are allowed,
-        but only pins 2,4,12-19,21-23,25-27,32-33 are recommended.
-    
-    int attach(pin, min, max  ) - Attaches to a pin setting min and max 
-        values in microseconds; enforced minimum min is 500, enforced max
-        is 2500. Other semantics are the same as attach().
-    
-    void write () - Sets the servo angle in degrees; a value below 500 is
-        treated as a value in degrees (0 to 180). These limit are enforced,
-        i.e., values are constrained as follows:
-            Value                                   Becomes
-            -----                                   -------
-            < 0                                        0
-            0 - 180                                  value (treated as degrees)
-            181 - 499                                 180
-            500 - (min-1)                             min
-            min-max (from attach or default)         value (treated as microseconds)
-            (max+1) - 2500                            max
-    
-    void writeMicroseconds() - Sets the servo pulse width in microseconds.
-        min and max are enforced (see above). 
-        
-    int read() - Gets the last written servo pulse width as an angle between 0 and 180. 
-    
-    int readMicroseconds()   - Gets the last written servo pulse width in microseconds.
-    
-    bool attached() - Returns true if this servo instance is attached to a pin.
-    
-    void detach() - Stops an the attached servo, frees the attached pin, and frees
-        its channel for reuse.  
-```
+## Files
 
-### **New ESP32-specific functions**
- 
-```
-    setTimerWidth(value) - Sets the PWM timer width (must be 16-20) (ESP32 ONLY);
-        as a side effect, the pulse width is recomputed.
+- `esp32_surveillance_car_modified.ino` — modified firmware
+- `LICENSE` — MIT license notice and attribution
 
-    int readTimerWidth() - Gets the PWM timer width (ESP32 ONLY) 
-```
- 
-### Useful Defaults:
+## Required libraries
 
-default min pulse width for attach(): 544us
+- ESP32 Arduino core
+- ESP32 Camera driver (included with supported ESP32 board packages)
+- ESPAsyncWebServer
+- AsyncTCP
+- ESP32Servo
 
-default max pulse width for attach(): 2400us
+Install compatible versions of the asynchronous web server libraries for
+your installed ESP32 Arduino core.
 
-default timer width 16 (if timer width is not set)
+## Important hardware warning
 
-default pulse width 1500us (servos are initialized with this value)
+The supplied source's pin map has been retained, not independently verified.
+Before powering the rover, check every GPIO against your exact ESP32-CAM board,
+camera pin mapping, motor driver, servo wiring and boot-strapping requirements.
+In particular, the source assigns GPIO 1 and GPIO 3 to motor direction signals,
+and GPIO 14/15 to servos; these pins can have board-specific serial, boot or
+microSD implications. The motor-enable definitions also share GPIO 2. Confirm
+that this matches your actual wiring. Never connect motors directly to ESP32
+GPIO pins; use a suitable motor driver and appropriate motor power supply.
 
-MINIMUM pulse with: 500us
+The code's default Wi-Fi AP credentials are placeholders from the supplied
+source. Change them before deployment and do not publish private credentials.
 
-MAXIMUM pulse with: 2500us
+## Build and test
 
-MAXIMUM number of servos: 16 (this is the number of PWM channels in the ESP32)  
+1. Open the `.ino` file in Arduino IDE.
+2. Select the exact ESP32-CAM board variant used by your hardware.
+3. Install the required libraries.
+4. Verify the pin map against your wiring before upload.
+5. Upload using the correct programming method for your ESP32-CAM board.
+6. Connect a phone/computer to the configured Wi-Fi access point.
+7. Open the access-point IP shown in Serial Monitor.
+8. Test wheels with the rover safely lifted so the wheels cannot propel it.
+
+## Notes
+
+This file has not been verified on the user's physical hardware. Test the
+camera, motor driver, servo power supply and GPIO assignments individually
+before running the vehicle on the ground.
