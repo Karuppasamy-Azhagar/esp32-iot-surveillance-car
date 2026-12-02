@@ -1,79 +1,90 @@
-# esp32-iot-surveillance-car
-IoT Based Smart Surveillance Car using ESP32-CAM for live video streaming, wireless movement control and servo-based camera positioning through a web dashboard.
-IoT Based Smart Surveillance Car
+# Servo Library for ESP32
 
-📌 Project Overview
+This library attempts to faithfully replicate the semantics of the
+Arduino Servo library (see http://www.arduino.cc/en/Reference/Servo)
+for the ESP32, with two (optional) additions. The two new functions
+expose the ability of the ESP32 PWM timers to vary timer width.
+# Documentation by Doxygen
 
-The IoT Based Smart Surveillance Car is an embedded systems project designed for wireless remote monitoring and movement control.
+[ESP32Servo Doxygen](https://madhephaestus.github.io/ESP32Servo/annotated.html)
 
-The system uses an ESP32-CAM module to provide live video streaming and enables users to control the vehicle through a web-based interface.
+## License
 
-The project integrates camera monitoring, motor control and servo-based camera positioning to support remote surveillance applications.
+Copyright (c) 2017 John K. Bennett.  All right reserved.
 
-🎯 Objectives
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
 
-- Develop a wireless surveillance vehicle.
-- Provide real-time video streaming.
-- Enable remote movement control.
-- Control camera positioning using servo motors.
-- Build a web-based monitoring interface.
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
 
-🔧 Hardware Components
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the Free Software
+Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
 
-- ESP32-CAM
-- Arduino Board
-- Motor Driver
-- DC Motors
-- Servo Motor
-- Battery
-- Buck Converter
-- Connecting Wires
+## Library Description:
+```
+    Servo - Class for manipulating servo motors connected to ESP32 pins.
+    
+    int attach(pin )  - Attaches the given GPIO pin to the next free channel
+        (channels that have previously been detached are used first), 
+        returns channel number or 0 if failure. All pin numbers are allowed,
+        but only pins 2,4,12-19,21-23,25-27,32-33 are recommended.
+    
+    int attach(pin, min, max  ) - Attaches to a pin setting min and max 
+        values in microseconds; enforced minimum min is 500, enforced max
+        is 2500. Other semantics are the same as attach().
+    
+    void write () - Sets the servo angle in degrees; a value below 500 is
+        treated as a value in degrees (0 to 180). These limit are enforced,
+        i.e., values are constrained as follows:
+            Value                                   Becomes
+            -----                                   -------
+            < 0                                        0
+            0 - 180                                  value (treated as degrees)
+            181 - 499                                 180
+            500 - (min-1)                             min
+            min-max (from attach or default)         value (treated as microseconds)
+            (max+1) - 2500                            max
+    
+    void writeMicroseconds() - Sets the servo pulse width in microseconds.
+        min and max are enforced (see above). 
+        
+    int read() - Gets the last written servo pulse width as an angle between 0 and 180. 
+    
+    int readMicroseconds()   - Gets the last written servo pulse width in microseconds.
+    
+    bool attached() - Returns true if this servo instance is attached to a pin.
+    
+    void detach() - Stops an the attached servo, frees the attached pin, and frees
+        its channel for reuse.  
+```
 
-💻 Software Requirements
+### **New ESP32-specific functions**
+ 
+```
+    setTimerWidth(value) - Sets the PWM timer width (must be 16-20) (ESP32 ONLY);
+        as a side effect, the pulse width is recomputed.
 
-- Arduino IDE
-- ESP32 Board Package
-- ESP32Servo Library
-- HTML
-- CSS
-- JavaScript
+    int readTimerWidth() - Gets the PWM timer width (ESP32 ONLY) 
+```
+ 
+### Useful Defaults:
 
-⚙️ Working Principle
+default min pulse width for attach(): 544us
 
-1. ESP32-CAM provides live video streaming.
-2. The web interface allows remote vehicle control.
-3. Motor driver controls the vehicle movement.
-4. Servo motor adjusts camera positioning.
-5. Users can monitor the surroundings through the camera stream.
+default max pulse width for attach(): 2400us
 
-📚 Library Dependencies
+default timer width 16 (if timer width is not set)
 
-ESP32Servo Library – v0.13.0
+default pulse width 1500us (servos are initialized with this value)
 
-Used for servo motor control with ESP32 boards.
+MINIMUM pulse with: 500us
 
-🌍 Applications
+MAXIMUM pulse with: 2500us
 
-- Remote surveillance
-- Security monitoring
-- Wireless robotic vehicles
-- Remote inspection
-- Embedded IoT applications
-
-🚀 Future Improvements
-
-- GPS-based location tracking
-- Obstacle detection
-- Sensor integration
-- Advanced monitoring dashboard
-
-👨‍💻 Developed By
-
-Karuppasamy Azhagar
-
-Electronics and Communication Engineering
-Interests: Embedded Systems | IoT | Robotics
-
-📌 Project Status
-
-Academic Project – Hardware implementation completed.
+MAXIMUM number of servos: 16 (this is the number of PWM channels in the ESP32)  
