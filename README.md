@@ -74,7 +74,7 @@ The supplied firmware has not been represented as tested on the user's physical 
 
 ## Project Author
 
-Karuppasamy Azhagar — Electronics and Communication Engineering graduate.
+Karuppasamy Azhagar — Second-Year B.E. Electronics and Communication Engineering Student.
 
 ## Source-Code GPIO Pin Mapping
 
@@ -107,6 +107,10 @@ The assignments below are taken from `esp32_surveillance_car_modified.ino`. They
 
 **Important pin review:** GPIO1 and GPIO3 are the default UART0 TX/RX pins, GPIO2 is shared by both motor-enable definitions, and GPIO4 is commonly connected to the ESP32-CAM flash LED. These source assignments can create programming, boot, or peripheral conflicts depending on the exact board and wiring. Confirm the actual schematic and motor-driver interface before connecting power; do not treat this table as an independently validated wiring design.
 
+## Circuit Diagram
+
+A dedicated circuit diagram image is not currently present in this repository. The GPIO table above is a firmware reference only; it is not a verified physical wiring diagram. Add the original circuit image when available.
+
 ## Real-Time Working Images
 
-![ESP32-CAM IoT surveillance car project photo](WhatsApp%20Image%202026-12-04%20at%2011.11.45%20PM.jpeg)
+![ESP32-CAM IoT surveillance car real-time working image](REAL%20TIME%20IMAGES%20(5).jpeg)
