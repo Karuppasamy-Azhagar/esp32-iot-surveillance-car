@@ -1,79 +1,77 @@
-# ESP32-CAM IoT Surveillance Car — Modified Version
+# ESP32-CAM IoT Surveillance Car
 
-This repository contains a modified project version based on the open-source
-`CameraCarWithPanTiltControl` project by Ujwal Nandwar.
+A Wi-Fi-controlled rover project based on an ESP32-CAM, with browser-based movement controls and a camera interface. This repository contains a modified version of an upstream open-source camera-car project.
 
-## Features in this modified version
+## Project Overview
 
-- ESP32-CAM live JPEG streaming to a browser over WebSocket
-- Wi-Fi access-point mode and browser dashboard
-- Forward, backward, left, right and stop controls
-- Motor speed and onboard light brightness sliders
-- Pan and tilt servo positioning
-- Responsive pointer controls for touchscreens and mouse
-- Repeated drive commands while a direction button is held
-- Stop command on pointer release and browser focus loss
-- Firmware timeout that stops motion if drive updates stop arriving
-- WebSocket connection checks and camera object-URL cleanup
-- PWM helper functions for Arduino-ESP32 core 2.x and 3.x
-- Serial startup diagnostics
+- **Controller / camera:** ESP32-CAM
+- **Connectivity:** Wi-Fi access-point mode
+- **Control interface:** Browser dashboard
+- **Actuation:** Motor driver and DC motors
+- **Camera movement:** Pan and tilt servos
+- **Firmware:** Arduino IDE
 
-## Source and attribution
+## Features in the Modified Firmware
 
-Based on:
+- Live JPEG camera streaming to a browser over WebSocket.
+- Wi-Fi access-point mode and browser dashboard.
+- Forward, backward, left, right and stop commands.
+- Motor speed and onboard light brightness controls.
+- Pan and tilt servo positioning.
+- Touchscreen and mouse pointer controls.
+- Stop command on pointer release and browser focus loss.
+- Firmware timeout to stop motion if drive updates stop arriving.
+- WebSocket connection checks and serial startup diagnostics.
+- PWM helper functions for Arduino-ESP32 core 2.x and 3.x.
 
-- Project: CameraCarWithPanTiltControl
-- Original author: Ujwal Nandwar
-- Original repository: https://github.com/un0038998/CameraCarWithPanTiltControl
-- License: MIT
+## Repository Files
 
-This version has been modified for this project. The original copyright and
-MIT license notice must be retained. The modifications are documented in the
-source header. Do not represent the upstream code as wholly original work.
+- `esp32_surveillance_car_modified.ino` — modified rover firmware.
+- `IMG_20231016_200936.jpg` and `IMG_20231019_173540.jpg` — project photographs.
+- `LICENSE` — MIT license and attribution.
+- `library.properties` — repository metadata.
 
-## Files
+## Required Software
 
-- `esp32_surveillance_car_modified.ino` — modified firmware
-- `LICENSE` — MIT license notice and attribution
-
-## Required libraries
-
+- Arduino IDE
 - ESP32 Arduino core
-- ESP32 Camera driver (included with supported ESP32 board packages)
+- ESP32 camera support included with compatible board packages
 - ESPAsyncWebServer
 - AsyncTCP
 - ESP32Servo
 
-Install compatible versions of the asynchronous web server libraries for
-your installed ESP32 Arduino core.
+Use library versions compatible with the installed ESP32 Arduino core.
 
-## Important hardware warning
+## Build and Demonstration
 
-The supplied source's pin map has been retained, not independently verified.
-Before powering the rover, check every GPIO against your exact ESP32-CAM board,
-camera pin mapping, motor driver, servo wiring and boot-strapping requirements.
-In particular, the source assigns GPIO 1 and GPIO 3 to motor direction signals,
-and GPIO 14/15 to servos; these pins can have board-specific serial, boot or
-microSD implications. The motor-enable definitions also share GPIO 2. Confirm
-that this matches your actual wiring. Never connect motors directly to ESP32
-GPIO pins; use a suitable motor driver and appropriate motor power supply.
-
-The code's default Wi-Fi AP credentials are placeholders from the supplied
-source. Change them before deployment and do not publish private credentials.
-
-## Build and test
-
-1. Open the `.ino` file in Arduino IDE.
-2. Select the exact ESP32-CAM board variant used by your hardware.
+1. Open `esp32_surveillance_car_modified.ino` in Arduino IDE.
+2. Select the exact ESP32-CAM board variant used by the hardware.
 3. Install the required libraries.
-4. Verify the pin map against your wiring before upload.
-5. Upload using the correct programming method for your ESP32-CAM board.
-6. Connect a phone/computer to the configured Wi-Fi access point.
-7. Open the access-point IP shown in Serial Monitor.
-8. Test wheels with the rover safely lifted so the wheels cannot propel it.
+4. Review the pin definitions and verify them against the physical wiring.
+5. Upload using the correct programming method for the board.
+6. Connect a phone or computer to the configured Wi-Fi access point.
+7. Open the access-point address printed by the firmware.
+8. Test movement with the rover safely supported and wheels clear of the floor.
 
-## Notes
+## Hardware and Safety Notes
 
-This file has not been verified on the user's physical hardware. Test the
-camera, motor driver, servo power supply and GPIO assignments individually
-before running the vehicle on the ground.
+The source retains a pin map that must be checked against the exact ESP32-CAM board, camera pin allocation, motor driver and servo wiring. Never connect motors directly to ESP32 GPIO pins. Use an appropriately rated motor driver and suitable power supply. Verify boot-strapping and serial-pin conflicts before powering the circuit.
+
+Change default Wi-Fi credentials before sharing or deployment.
+
+## Source Attribution
+
+This modified project is based on **CameraCarWithPanTiltControl** by Ujwal Nandwar:
+
+- Original repository: https://github.com/un0038998/CameraCarWithPanTiltControl
+- License: MIT
+
+The original copyright and MIT license notice must be retained. This repository acknowledges the upstream work and does not claim the original project as wholly original.
+
+## Validation Status
+
+The supplied firmware has not been represented as tested on the user's physical hardware. Verify camera operation, motor direction, servo movement and power stability before a controlled demonstration.
+
+## Project Author
+
+Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
