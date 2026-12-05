@@ -75,3 +75,38 @@ The supplied firmware has not been represented as tested on the user's physical 
 ## Project Author
 
 Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
+
+## Source-Code GPIO Pin Mapping
+
+The assignments below are taken from `esp32_surveillance_car_modified.ino`. They describe the supplied firmware, not a guarantee that every combination is electrically conflict-free on every ESP32-CAM revision.
+
+### AI-Thinker camera interface
+
+| Camera signal | GPIO |
+|---|---:|
+| PWDN | 32 |
+| RESET | -1 (not connected) |
+| XCLK | 0 |
+| SIOD / SCCB SDA | 26 |
+| SIOC / SCCB SCL | 27 |
+| Y9, Y8, Y7, Y6 | 35, 34, 39, 36 |
+| Y5, Y4, Y3, Y2 | 21, 19, 18, 5 |
+| VSYNC / HREF / PCLK | 25 / 23 / 22 |
+
+### Rover peripherals
+
+| Function | GPIO assignment in source |
+|---|---|
+| Pan servo | 14 |
+| Tilt servo | 15 |
+| Right motor enable (PWM) | 2 |
+| Right motor IN1 / IN2 | 12 / 13 |
+| Left motor enable (PWM) | 2 (shared enable pin in source) |
+| Left motor IN3 / IN4 | 1 / 3 |
+| On-board light output | 4 |
+
+**Important pin review:** GPIO1 and GPIO3 are the default UART0 TX/RX pins, GPIO2 is shared by both motor-enable definitions, and GPIO4 is commonly connected to the ESP32-CAM flash LED. These source assignments can create programming, boot, or peripheral conflicts depending on the exact board and wiring. Confirm the actual schematic and motor-driver interface before connecting power; do not treat this table as an independently validated wiring design.
+
+## Real-Time Working Images
+
+![ESP32-CAM IoT surveillance car project photo](WhatsApp%20Image%202026-12-04%20at%2011.11.45%20PM.jpeg)
