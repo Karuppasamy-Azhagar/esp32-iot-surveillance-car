@@ -74,7 +74,7 @@ The supplied firmware has not been represented as tested on the user's physical 
 
 ## Project Author
 
-Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
+Karuppasamy Azhagar — Electronics and Communication Engineering graduate.
 
 ## Source-Code GPIO Pin Mapping
 
