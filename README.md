@@ -75,3 +75,8 @@ The supplied firmware has not been represented as tested on the user's physical 
 ## Project Author
 
 Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
+## Circuit Diagram
+
+![ESP32-CAM surveillance car wiring overview](circuit/esp32-iot-surveillance-car.svg)
+
+[Open wiring diagram](circuit/esp32-iot-surveillance-car.svg)
